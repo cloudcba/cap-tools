@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "inputRows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "outputRows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "removedRows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "converted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "invalid": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "requiresRecalculation": { "type": "boolean" },
+    "outputFile": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "headers": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "array",
+        "maxItems": 25,
+        "items": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    }
+  },
+  "required": [
+    "inputRows",
+    "outputRows",
+    "removedRows",
+    "converted",
+    "invalid",
+    "requiresRecalculation",
+    "outputFile",
+    "headers",
+    "rows"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+{
+  "type":"object","additionalProperties":false,
+  "required":["root","count","records","fields","missing","allFields","distribution","rows","truncated"],
+  "properties":{
+    "root":{"type":"string"},"count":{"type":"integer"},"records":{"type":"integer"},"fields":{"type":"integer"},
+    "missing":{"type":"integer"},"allFields":{"type":"integer"},"truncated":{"type":"boolean"},
+    "distribution":{"type":"array","maxItems":7,"items":{"type":"object","additionalProperties":false,"required":["kind","count"],"properties":{"kind":{"type":"string"},"count":{"type":"integer"}}}},
+    "rows":{"type":"array","maxItems":40,"items":{"type":"object","additionalProperties":false,"required":["field","filled","empty","types"],"properties":{
+      "field":{"type":"string","maxLength":100},"filled":{"type":"integer"},"empty":{"type":"integer"},"types":{"type":"array","maxItems":7,"items":{"type":"string"}}}}}
+  }
+}

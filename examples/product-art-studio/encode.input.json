@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "base64",
+    "format",
+    "width",
+    "height",
+    "target"
+  ],
+  "properties": {
+    "base64": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 175000
+    },
+    "format": {
+      "enum": [
+        "png",
+        "jpeg"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1920
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1920
+    },
+    "target": {
+      "type": "string",
+      "enum": [
+        "inline"
+      ]
+    }
+  }
+}

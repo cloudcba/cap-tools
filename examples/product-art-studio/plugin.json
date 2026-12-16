@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 1,
+  "id": "local.product-art-studio",
+  "name": "商品素材工坊",
+  "category": "design",
+  "description": "离线排版商品主图、竖版海报和社媒横图，实时预览并导出 PNG。",
+  "version": "1.0.1",
+  "hostApi": "^1.0.0",
+  "icon": "ui/icon.png",
+  "ui": {
+    "entry": "ui/index.html",
+    "apiVersion": 1
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "main.mjs",
+    "export": "run"
+  },
+  "commands": [
+    {
+      "id": "save-png",
+      "title": "保存商品图 PNG",
+      "inputSchema": "save.input.json",
+      "outputSchema": "save.output.json",
+      "timeoutMs": 15000
+    },
+    {
+      "id": "encode-png",
+      "title": "校验并编码小图",
+      "inputSchema": "encode.input.json",
+      "outputSchema": "encode.output.json",
+      "timeoutMs": 10000,
+      "automation": {}
+    }
+  ]
+}

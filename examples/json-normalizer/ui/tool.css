@@ -1,0 +1,16 @@
+:root{color-scheme:light dark;--bg:#f7f8fa;--surface:#fff;--ink:#171d2a;--dim:#556079;--border:#dce0e8;--accent:#3735be;--on:#fff;--warn:#a3293b;font:14px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161923;--surface:#202431;--ink:#edf0fa;--dim:#aeb8cf;--border:#384155;--accent:#a7a3ff;--on:#17152e;--warn:#ffafbc}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#161923;--surface:#202431;--ink:#edf0fa;--dim:#aeb8cf;--border:#384155;--accent:#a7a3ff;--on:#17152e;--warn:#ffafbc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);padding:32px clamp(17px,4vw,45px)}main{max-width:1150px;margin:auto}
+.intro h1{margin:7px 0;font-size:clamp(28px,4.8vw,43px);line-height:1.1;letter-spacing:-.045em}.intro p,.footer p{margin:0;color:var(--dim)}
+.tag{font-weight:800;font-size:11px;letter-spacing:.17em;color:var(--accent)}
+.controls{display:flex;align-items:center;gap:10px;margin:24px 0 13px;flex-wrap:wrap}.spacer{flex:1}
+button,select{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:7px;padding:7px 11px;font:inherit}
+button{cursor:pointer}button:disabled{opacity:.48;cursor:default}.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+.editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.editors section{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.pane-title{display:flex;align-items:center;justify-content:space-between;min-height:49px;padding:7px 12px;border-bottom:1px solid var(--border);font-weight:650}
+.pane-title small{font-weight:400;color:var(--dim)}.pane-title button{font-size:12px;padding:3px 7px}
+textarea{display:block;width:100%;min-height:260px;height:40vh;resize:vertical;padding:12px;color:var(--ink);border:0;background:var(--surface);font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.footer{display:grid;gap:3px;margin-top:14px}.footer .error{color:var(--warn);font-weight:650}[hidden]{display:none!important}
+@media(max-width:570px){.editors{grid-template-columns:1fr}textarea{height:245px}}

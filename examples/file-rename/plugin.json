@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 1,
+  "version": "1.0.2",
+  "hostApi": "^1.0.0",
+  "platforms": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "ui": {
+    "entry": "ui/index.html",
+    "apiVersion": 1
+  },
+  "id": "local.file-rename",
+  "name": "批量文件改名",
+  "description": "先核对预览，再批量加前缀；已存在的文件不会被覆盖。",
+  "runtime": {
+    "type": "javascript",
+    "entry": "main.mjs",
+    "export": "run"
+  },
+  "commands": [
+    {
+      "id": "preview",
+      "title": "预览文件改名",
+      "inputSchema": "preview.input.json",
+      "outputSchema": "preview.output.json",
+      "timeoutMs": 10000,
+      "paths": {
+        "directory": "directory"
+      }
+    },
+    {
+      "id": "apply",
+      "title": "确认批量改名",
+      "inputSchema": "apply.input.json",
+      "outputSchema": "apply.output.json",
+      "timeoutMs": 300000,
+      "paths": {
+        "directory": "directory"
+      },
+      "confirm": true
+    },
+    {
+      "id": "plan-names",
+      "title": "根据文件名预览改名",
+      "inputSchema": "plan-names.input.json",
+      "outputSchema": "plan-names.output.json",
+      "timeoutMs": 5000,
+      "automation": {}
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "manifestVersion": 1,
+  "id": "local.json-health",
+  "name": "JSON 数据体检",
+  "description": "把一段 JSON 变成可读的数据质量报告：结构分布、字段覆盖和异常一目了然。",
+  "version": "1.1.2",
+  "hostApi": "^1.0.0",
+  "platforms": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "ui": {
+    "entry": "ui/index.html",
+    "apiVersion": 1
+  },
+  "icon": "ui/icon.png",
+  "runtime": {
+    "type": "javascript",
+    "entry": "main.mjs",
+    "export": "run"
+  },
+  "commands": [
+    {
+      "id": "profile",
+      "title": "生成数据体检报告",
+      "inputSchema": "input.json",
+      "outputSchema": "output.json",
+      "timeoutMs": 5000,
+      "automation": {
+        "input": "text",
+        "media": "json-text"
+      }
+    },
+    {
+      "id": "profile-structured",
+      "title": "检测结构化记录",
+      "inputSchema": "structured-input.json",
+      "outputSchema": "output.json",
+      "timeoutMs": 5000,
+      "automation": {
+        "inputContract": {
+          "field": "documents",
+          "type": "json.records",
+          "version": 1
+        }
+      }
+    },
+    {
+      "id": "profile-json",
+      "title": "直接检查 JSON",
+      "inputSchema": "input.json",
+      "outputSchema": "output.json",
+      "timeoutMs": 5000,
+      "automation": {}
+    }
+  ]
+}

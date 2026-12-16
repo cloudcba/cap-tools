@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CSV 转 Excel</title><link rel="stylesheet" href="./tool.css">
+  <script type="module" src="./tool.js"></script>
+</head>
+<body>
+<main>
+  <header><p class="tag">表格工具 · 02</p><h1>CSV 转 Excel</h1>
+    <p>把流程托管的 CSV 转成只包含文本单元格的 XLSX，保留编号的前导零。</p></header>
+  <section class="sheet">
+    <h2>最近一次转换</h2>
+    <p id="status" role="status">读取本机运行记录…</p>
+    <div class="actions"><button id="reload">刷新记录</button><button class="primary" id="reveal" disabled>定位 XLSX 文件</button></div>
+  </section>
+  <p class="hint">在「Agent 工具」中，把「结构化数据转 CSV / 生成 CSV」连到本工具。这里不接收用户路径，不直接运行转换。Python 3.10+，无需安装第三方库。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "manifestVersion": 1,
+  "id": "local.table-compare",
+  "name": "表格清洗与比对",
+  "category": "tool",
+  "description": "清理空行、空白和重复记录，按主键查找两张 CSV 的变化并导出报告。",
+  "version": "1.0.2",
+  "hostApi": "^1.0.0",
+  "icon": "ui/icon.png",
+  "ui": {"entry":"ui/index.html","apiVersion":1},
+  "runtime": {"type":"javascript","entry":"main.mjs","export":"run"},
+  "commands": [
+    {"id":"inspect","title":"读取 CSV 结构","inputSchema":"inspect.input.json","outputSchema":"inspect.output.json","paths":{"first":"file"},"timeoutMs":12000},
+    {"id":"clean","title":"清洗 CSV","inputSchema":"clean.input.json","outputSchema":"clean.output.json","paths":{"first":"file"},"timeoutMs":20000},
+    {"id":"compare","title":"比对两张 CSV","inputSchema":"compare.input.json","outputSchema":"compare.output.json","paths":{"first":"file","second":"file"},"timeoutMs":20000},
+    {"id":"clean-managed","title":"清洗流程托管 CSV","inputSchema":"managed.input.json","outputSchema":"managed.output.json","timeoutMs":20000,"automation":{
+      "inputContract":{"field":"csvFile","type":"tabular.csv","version":1,"transport":"file"},
+      "outputContract":{"field":"csvFile","type":"tabular.csv","version":1,"transport":"file"}
+    }}
+  ]
+}

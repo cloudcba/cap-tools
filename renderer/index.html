@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'">
+<title>Cap Tools · 个人工具台</title><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./chrome.css"><link rel="stylesheet" href="./sidebar.css"><link rel="stylesheet" href="./chat-projects.css"><link rel="stylesheet" href="./chat-memory.css"><link rel="stylesheet" href="./project-files.css"><link rel="stylesheet" href="./system-memory.css"><link rel="stylesheet" href="./chat-extra.css"><link rel="stylesheet" href="./chat-markdown.css"><link rel="stylesheet" href="./plugin-docs.css"><link rel="stylesheet" href="./plugin-cli-support.css"><link rel="stylesheet" href="./insight-pane.css"><link rel="stylesheet" href="./schedules.css"><link rel="stylesheet" href="./appearance.css"><link rel="stylesheet" href="./feishu.css"><link rel="stylesheet" href="./skills-library.css"><link rel="stylesheet" href="./github-connector.css"><link rel="stylesheet" href="./workspace-ux.css"><link rel="stylesheet" href="./plugin-catalog.css"><link rel="stylesheet" href="./workbench.css"><script type="module" src="./shell.js"></script></head>
+<body><aside id="workspace-rail" aria-label="工作区侧栏">
+  <div class="rail-title-strip" aria-hidden="true"></div>
+  <div class="brand"><div class="emblem" aria-hidden="true"></div><div class="brand-text"><strong>Cap Tools</strong></div></div>
+  <div class="rail-scroll">
+  <nav class="nav-group rail-primary" aria-label="对话"><button data-tab="chat">对话</button></nav>
+  <nav class="nav-group rail-workspace" aria-label="工作区">
+    <span class="nav-label">工作区</span>
+    <button data-tab="home" aria-current="page">工作台</button>
+    <button data-tab="manage">插件管理</button><button data-tab="schedules">任务</button>
+  </nav>
+  <nav class="nav-group" id="opened-plugins-nav" aria-label="已打开的插件" hidden><span class="nav-label">已打开</span><div id="opened-plugins"></div></nav>
+  <nav class="nav-group secondary" aria-label="系统工具">
+    <span class="nav-label">系统工具</span>
+    <button data-tab="workshop">插件工坊</button>
+    <button data-tab="automation">开放 CLI</button><button data-tab="history">运行记录</button>
+  </nav>
+  </div>
+  <div class="rail-utility">
+    <button id="rail-utility-toggle" type="button" aria-expanded="false" aria-controls="rail-utility-menu"></button>
+    <nav id="rail-utility-menu" aria-label="设置和帮助" hidden>
+      <div class="rail-utility-group"><p>设置</p>
+        <button type="button" data-tab="appearance">外观</button><button type="button" data-tab="environment">运行环境</button><button type="button" data-tab="models">模型连接</button><button type="button" data-tab="channels">对话通道</button><button type="button" data-tab="memory">记忆管理</button>
+      </div>
+      <div class="rail-utility-group"><p>帮助</p>
+        <button type="button" data-tab="guide">开发指南</button><button type="button" data-tab="shortcuts">快捷键</button>
+        <button type="button" data-tab="troubleshoot">故障排查</button><button type="button" data-tab="about">关于 Cap Tools</button>
+      </div>
+    </nav>
+  </div>
+</aside>
+<div id="rail-resize" role="separator" aria-orientation="vertical" aria-label="调整全局导航宽度" aria-controls="workspace-rail" aria-valuemin="52" aria-valuemax="216" aria-valuenow="72" tabindex="0" title="拖动调整宽度，也可使用方向键" hidden></div>
+<aside id="context-rail" aria-label="列表侧栏" hidden><section id="chat-index" aria-label="对话与项目">
+  <nav class="nav-group rail-primary" aria-label="快捷入口">
+    <button id="rail-new-chat" class="rail-new" type="button">新对话</button>
+    <button id="chat-search-toggle" type="button" aria-controls="chat-search-field" aria-expanded="false"></button>
+  </nav>
+  <nav class="rail-threads" aria-labelledby="chat-threads-label">
+    <h2 id="chat-threads-label" class="nav-label">最近对话</h2>
+    <label class="rail-search" id="chat-search-field" hidden><input id="chat-search-input" type="search" placeholder="搜索标题或消息内容" aria-label="搜索标题或消息内容" maxlength="80"></label>
+    <div id="chat-navigation-slot" class="chat-recents"></div>
+    <p id="chat-search-status" class="rail-thread-status" role="status" hidden></p>
+  </nav>
+</section><section id="schedule-index" aria-label="任务列表" hidden></section></aside>
+<header><div class="breadcrumb"><button id="rail-toggle" class="icon-button" type="button" aria-label="折叠侧栏" aria-expanded="true" aria-controls="workspace-rail"></button><button id="context-toggle" class="icon-button" type="button" aria-label="展开列表" aria-expanded="false" aria-controls="context-rail" hidden></button><strong id="location">工作台</strong></div><div class="host-actions"><button id="plugin-focus" type="button" hidden>专注</button><button id="plugin-fullscreen" type="button" hidden>全屏</button><button id="return-workshop" type="button" hidden>返回插件工坊</button></div></header>
+<button id="context-backdrop" type="button" aria-label="关闭列表侧栏" tabindex="-1" hidden></button>
+<main id="main"><div class="frame" id="panel"></div></main>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+</body></html>

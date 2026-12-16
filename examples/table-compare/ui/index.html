@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>表格清洗与比对</title>
+  <link rel="stylesheet" href="./tool.css">
+  <script type="module" src="./tool.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="hero-copy"><p class="eyebrow"><img src="./icon.png" alt=""> CAP TOOLS / 数据工具</p>
+        <h1>表格清洗与比对</h1>
+        <p>整理一张表，或找出新旧两版之间的变化。</p>
+      </div>
+      <span class="local"><i></i> 本地处理 · 不改原文件</span>
+    </header>
+    <nav class="switch" aria-label="表格操作">
+      <button id="pick-clean" type="button" aria-pressed="true">清洗表格</button>
+      <button id="pick-compare" type="button" aria-pressed="false">比对两张表</button>
+    </nav>
+    <div class="board">
+      <section class="setup panel" aria-labelledby="setup-title">
+        <p class="index">01 / 数据与规则</p>
+        <h2 id="setup-title">选择待清洗的表</h2>
+        <p id="setup-note" class="muted">UTF-8 CSV · 单文件最大 3 MiB · 第一行为表头</p>
+        <div class="files">
+          <button id="first" class="file" type="button"><span id="first-role" class="file-role">源表</span><strong id="first-name">选取 CSV 文件</strong><small id="first-meta">从本机选取</small></button>
+          <button id="second" class="file" type="button" hidden><span class="file-role">对照表 / 新版本</span><strong id="second-name">选取 CSV 文件</strong><small id="second-meta">从本机选取</small></button>
+        </div>
+        <fieldset id="rules">
+          <legend>清洗规则</legend>
+          <label><input type="checkbox" id="trim" checked> 去除单元格首尾空白</label>
+          <label><input type="checkbox" id="remove-blank" checked> 删除完全空白的行</label>
+          <label><input type="checkbox" id="dedupe"> 合并整行完全相同的记录</label>
+        </fieldset>
+        <div id="key-box" hidden><label for="key">唯一主键列</label><select id="key"><option value="">先选取两张表</option></select><p class="muted">例如订单号或 SKU；同一张表中不能有空主键或重复值。</p></div>
+        <div class="controls"><button id="run" class="primary" type="button" disabled>开始清洗</button><button id="cancel" type="button" hidden>取消运行</button></div>
+        <p id="status" class="muted" role="status" aria-live="polite">选取一个 CSV 后开始。</p>
+      </section>
+      <section class="results panel" aria-labelledby="out-title">
+        <div class="result-head"><div><p class="index">02 / 核对与导出</p><h2 id="out-title">清洗结果</h2></div>
+        <button id="export" type="button" hidden>打开结果目录 ↗</button></div>
+        <div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">≡</span><strong>尚无结果</strong><p>处理完成后，可在这里核对汇总及明细。</p></div>
+        <div id="content" hidden>
+          <div id="metrics" class="metrics"></div>
+          <p id="details" class="muted"></p>
+          <p id="protection" class="muted" hidden></p>
+          <div id="result-filters" class="filters" aria-label="比对结果筛选" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="added" aria-pressed="false">新增</button>
+            <button type="button" data-filter="removed" aria-pressed="false">缺失</button>
+            <button type="button" data-filter="changed" aria-pressed="false">变更</button>
+            <button type="button" data-filter="unchanged" aria-pressed="false">相同</button>
+          </div>
+          <p id="preview-note" class="muted"></p>
+          <div class="scroller" tabindex="0" aria-label="结果预览"><table><thead id="headers"></thead><tbody id="rows"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body></html>

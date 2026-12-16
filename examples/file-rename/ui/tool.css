@@ -1,0 +1,15 @@
+:root{color-scheme:light dark;--bg:#f7f8fa;--card:#fff;--ink:#171d2a;--dim:#566174;--edge:#dce0e8;--brand:#3735be;--tint:#e8e8ff;--white:#fff;--danger:#a52d3b;font:14px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#161923;--card:#202431;--ink:#edf0fa;--dim:#aeb8cf;--edge:#384155;--brand:#9f9bff;--tint:#303056;--white:#17152e;--danger:#ffafbc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);padding:33px clamp(20px,4vw,52px)}
+main{max-width:1060px;margin:auto}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.15}h2{font-size:17px}
+.eyebrow{color:var(--brand);font-size:10px;font-weight:800;letter-spacing:.18em;margin-bottom:5px}.subtitle{margin:8px 0 17px;color:var(--dim)}
+.chip{font-size:11px;display:inline-block;background:var(--tint);color:var(--brand);border-radius:5px;padding:4px 8px;font-weight:700}
+.card{border:1px solid var(--edge);background:var(--card);border-radius:13px;padding:17px;margin:14px 0}.card h2{margin-bottom:10px}
+label{display:block;margin:10px 0;font-weight:600}label span{display:block;margin-bottom:4px}
+input:not([type=checkbox]),button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:7px;padding:7px 11px}input:not([type=checkbox]){width:100%}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--brand)}button:disabled{opacity:.48;cursor:default}button.primary{color:var(--white);background:var(--brand);border-color:var(--brand);font-weight:650}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.actions,.file{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.actions{margin-top:12px}.file p{color:var(--dim);overflow-wrap:anywhere}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.split{display:grid;grid-template-columns:minmax(190px,1fr) minmax(280px,1.65fr);gap:12px}.split .card{margin:14px 0 1px}
+@media(max-width:650px){.columns,.split{grid-template-columns:1fr}}
+.table-wrap{max-height:365px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:7px;border-bottom:1px solid var(--edge);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}th{background:var(--card);position:sticky;top:0}.muted{color:var(--dim)}.error{color:var(--danger)}progress{width:100%;accent-color:var(--brand)}[hidden]{display:none!important}

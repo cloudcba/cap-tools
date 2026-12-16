@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "inspect"
+      ],
+      "default": "inspect"
+    },
+    "first": {
+      "type": "string",
+      "maxLength": 4096,
+      "minLength": 1
+    }
+  },
+  "required": [
+    "first"
+  ]
+}

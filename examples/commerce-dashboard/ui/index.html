@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电商经营看板</title><link rel="stylesheet" href="dashboard.css">
+  <script defer src="vendor/echarts.min.js"></script><script type="module" src="dashboard.mjs"></script>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <div class="identity"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 2 6-7M15 7h4v4M4 21h16"/></svg></span><span>Cap Tools <b>／</b> 数据看板</span></div>
+    <nav aria-label="视图工具"><button id="snapshots" hidden>运行快照</button><button id="open-portable">打开快照文件</button><button id="theme" aria-pressed="false">深色模式</button><button class="primary" id="import">导入订单表 <span aria-hidden="true">↗</span></button><input id="file" type="file" accept=".csv,.xlsx" hidden></nav>
+  </header>
+  <section class="intro" aria-labelledby="title">
+    <div class="intro-content">
+      <div class="kicker"><span></span> COMMERCE INTELLIGENCE</div>
+      <h1 id="title">电商经营看板</h1>
+      <p>从销售趋势看到订单明细，把店铺、渠道和商品放在同一个分析范围。</p>
+    </div>
+    <aside class="source">
+      <div class="source-head"><span>当前数据</span><button id="demo" hidden>切回演示</button></div>
+      <strong id="source-name">示例订单集</strong>
+      <div class="source-meta"><span id="source-badge">模拟数据</span><span id="source-range"></span></div>
+    </aside>
+  </section>
+  <p id="feedback" role="status" hidden></p>
+  <section class="filters surface" aria-label="全局筛选">
+    <div class="section-meta"><strong>分析范围</strong><span id="scope" aria-live="polite"></span></div>
+    <label>起始日<input id="from" type="date"></label><label>结束日<input id="to" type="date"></label>
+    <label>店铺<select id="store"></select></label><label>渠道<select id="channel"></select></label>
+    <label>商品<select id="product"></select></label><button id="reset">重置</button>
+  </section>
+  <div id="active-day" hidden><button id="clear-day"></button></div>
+  <section class="kpis" aria-label="关键指标">
+    <article class="kpi hero-kpi"><span class="eyebrow">01 / SALES</span><h2>销售额</h2><strong id="sales"></strong><small>当前范围 · 原始销售金额之和</small></article>
+    <article class="kpi"><span class="eyebrow">02 / ORDERS</span><h2>订单数</h2><strong id="orders"></strong><small>按渠道、店铺和订单号去重</small></article>
+    <article class="kpi"><span class="eyebrow">03 / REFUNDS</span><h2>退款额</h2><strong id="refund"></strong><small id="refund-note">当前范围 · 原始退款金额之和</small></article>
+    <article class="kpi"><span class="eyebrow">04 / NET SALES</span><h2>净销售额</h2><strong id="net"></strong><small>销售额 − 退款额，不等于利润</small></article>
+  </section>
+  <section class="visuals" aria-label="经营分析">
+    <article class="surface plot"><div class="plot-head"><div><h2>销售趋势</h2><p>按订单日期汇总 · 点击数据点筛选</p></div><span class="unit" id="unit"></span></div>
+      <div id="trend" class="chart" aria-label="每日销售金额趋势图"></div><div class="no-data" hidden>当前范围没有数据</div></article>
+    <article class="surface plot"><div class="plot-head"><div><h2>销售贡献</h2><p>按金额排名 · 点击条形联动</p></div>
+      <select id="dimension" aria-label="排名维度"><option value="channel">渠道</option><option value="store">店铺</option><option value="product">商品</option></select></div>
+      <div id="ranking" class="chart" aria-label="销售贡献排名图"></div><div class="no-data" hidden>当前范围没有数据</div></article>
+  </section>
+  <section class="surface details" aria-labelledby="detail-title">
+    <div class="plot-head"><div><h2 id="detail-title">订单明细</h2><p id="detail-note">随上方筛选同步</p></div><span class="unit">订单行</span></div>
+    <div class="table-scroll" tabindex="0" aria-label="可横向滚动的订单明细表"><table><thead><tr><th>订单号</th><th>日期</th><th>店铺</th><th>渠道</th><th>商品</th><th>销售额</th><th>退款额</th></tr></thead><tbody id="lines"></tbody></table></div>
+    <div class="pagination"><span id="pages"></span><div><button id="prev">上一页</button> <button id="next">下一页</button></div></div>
+  </section>
+  <footer>直接导入只在当前页面处理，关闭后需重新导入。流程快照保存在本机运行目录，不上传。图表不做汇率换算。</footer>
+</main>
+<dialog id="snapshot-picker" aria-labelledby="snapshot-title">
+  <div class="kicker">LOCAL SNAPSHOTS</div><h2 id="snapshot-title">打开运行快照</h2>
+  <p>这些快照来自本地流程，包含已重算口径和用于下钻的订单明细。</p>
+  <label for="snapshot-runs">请选择一条已完成的运行</label>
+  <select id="snapshot-runs"></select>
+  <p role="status" id="snapshot-error"></p>
+  <div class="dialog-actions"><button id="snapshot-cancel">关闭</button><button id="snapshot-load" class="primary">打开选中快照</button></div>
+</dialog>
+<dialog id="portable-picker" aria-labelledby="portable-title">
+  <form id="portable-form">
+    <div class="kicker">PORTABLE SNAPSHOT</div><h2 id="portable-title">打开快照文件</h2>
+    <p>选择 CLI 导出的 JSON。粘贴它的回执或文件摘要可核对是否为同一份产物；不填时只复核表格与指标是否一致。</p>
+    <label class="portable-field">快照文件 <input type="file" id="portable-file" accept=".json,application/json" required></label>
+    <label class="portable-field">CLI 回执或 SHA-256（选填） <textarea id="portable-receipt" rows="3" maxlength="8192" spellcheck="false" placeholder="粘贴回执 JSON 或 64 位文件摘要"></textarea></label>
+    <p role="status" id="portable-feedback"></p>
+    <div class="dialog-actions"><button type="button" id="portable-cancel">取消</button><button type="submit" id="portable-submit" class="primary">复核并打开</button></div>
+  </form>
+</dialog>
+<dialog id="mapping" aria-labelledby="mapping-title">
+  <form id="mapping-form">
+    <header><div class="kicker">DATA MAPPING</div><h2 id="mapping-title">确认订单字段</h2><p id="mapping-source"></p></header>
+    <p>金额须为同一币种、以原始订单明细为粒度。重复行会计入金额，请在导入前确认或清洗。</p>
+    <div id="mappings"></div>
+    <p role="alert" id="mapping-error" hidden></p>
+    <div class="dialog-actions"><button type="button" id="cancel-map">取消</button><button class="primary" type="submit">生成看板</button></div>
+  </form>
+</dialog>
+</body>
+</html>

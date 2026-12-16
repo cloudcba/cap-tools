@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {mkdtempSync,mkdirSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {ChatStore} from '../app/chat-store.mjs';
+import {ChatProjects} from '../app/chat-projects.mjs';
+import {createWorkshopChat} from '../app/workshop-chat.mjs';
+
+test('workshop handoff opens a draft-only project without sending a turn or granting access',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'cap-workshop-chat-')),db=new DatabaseSync(':memory:');
+  t.after(()=>{db.close();rmSync(root,{recursive:true,force:true});});
+  const store=new ChatStore(db),projects=new ChatProjects(db);
+  const a={id:'a',name:'订单工具',plugin:'local.orders',version:'1.0.0'};
+  const b={...a,id:'b',version:'1.1.0'};
+  for(const d of [a,b])mkdirSync(join(root,d.id,'plugin'),{recursive:true});
+  const workshop={folder:async id=>join(root,id),list:()=>[a,b]};
+  const chat={list:()=>store.list(),create:(name,project)=>store.create(name,null,project)};
+  const open=createWorkshopChat({db,workshop,projects,chat});
+  const first=await open(a.id);
+  const earlierProject=projects.list()[0].id;
+  assert.equal(projects.list()[0].folderPath,join(root,'a','plugin'));
+  assert.equal(store.get(first.id).projectId,earlierProject);
+  assert.deepEqual(store.turns(first.id),[]);
+  assert.match(first.prompt,/local\.orders.*1\.0\.0/);
+  assert.ok(!first.prompt.includes(root));
+  assert.equal((await open(a.id)).id,first.id);
+  const next=await open(b.id);
+  assert.notEqual(next.id,first.id);
+  assert.match(next.prompt,/1\.1\.0/);
+  projects.bind(earlierProject,root);
+  const recovered=await open(a.id);
+  assert.notEqual(recovered.id,first.id);
+  assert.equal(projects.list().find(p=>p.id===store.get(recovered.id).projectId).folderPath,join(root,'a','plugin'));
+  await assert.rejects(open('unknown'),/不存在/);
+});

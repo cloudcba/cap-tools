@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "csvFile"
+  ],
+  "properties": {
+    "csvFile": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "CNY",
+        "USD",
+        "EUR",
+        "GBP",
+        "JPY",
+        "HKD"
+      ]
+    },
+    "from": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 10
+    },
+    "to": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 10
+    }
+  }
+}

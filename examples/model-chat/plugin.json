@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 1,
+  "id": "local.model-chat",
+  "name": "模型对话示例",
+  "description": "演示插件如何经宿主确认调用系统模型。内容仅保留在当前页面，不进入系统对话。",
+  "version": "1.0.0",
+  "hostApi": "^1.0.0",
+  "category": "tool",
+  "platforms": ["win32", "darwin", "linux"],
+  "ui": { "entry": "ui/index.html", "apiVersion": 1, "modelChat": true },
+  "runtime": { "type": "javascript", "entry": "main.mjs", "export": "run" },
+  "commands": [{ "id": "describe", "title": "查看能力边界", "inputSchema": "input.json", "outputSchema": "output.json", "timeoutMs": 4000 }]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="./tool.css"><script type="module" src="./tool.js"></script><title>Excel 清洗</title></head>
+<body><main>
+  <header class="intro">
+    <img class="app-icon" src="./icon.png" width="50" height="50" alt="">
+    <div><h1>Excel 清洗</h1><p class="subtitle">整理空行和数量列，另存为新工作簿。</p></div>
+  </header>
+  <div class="workspace">
+    <section class="setup" aria-labelledby="source-title">
+      <div class="section-head"><span class="step">01</span><div><h2 id="source-title">清洗配置</h2><p>选择源文件，再设置要处理的内容。</p></div></div>
+      <div class="form-fields">
+        <div class="file-box"><span class="file-title">源工作簿</span><p id="selected">未选择文件</p><button id="pick" type="button">选择 .xlsx 文件</button></div>
+        <label for="sheet"><span>工作表</span><input id="sheet" placeholder="留空时处理第一张工作表" maxlength="100"></label>
+        <label for="columns"><span>转为整数的列</span><input id="columns" placeholder="例如：实发数量, 平台入库数量" maxlength="500"></label>
+        <label class="checkline"><input type="checkbox" id="drop"><span>删除全空数据行<small>含公式、表格或定义名称的工作簿不会移动行。</small></span></label>
+      </div>
+      <div class="form-footer">
+        <div class="actions"><button id="run" class="primary" disabled>清洗并生成副本 <span aria-hidden="true">↗</span></button><button id="cancel" hidden>停止</button></div>
+        <details id="runtime-details"><summary>运行环境 <span id="runtime-badge">正在检查</span></summary><p id="runtime">正在检查 Python…</p></details>
+      </div>
+    </section>
+    <section class="results" aria-labelledby="result-title">
+      <div class="section-head"><span class="step">02</span><div><h2 id="result-title">结果预览</h2><p>检查行数、异常值和生成的文件。</p></div><span id="result-badge" class="status-badge">未运行</span></div>
+      <div class="result-body">
+        <p id="status" class="muted" role="status">选择工作簿后即可开始清洗。</p>
+        <progress id="progress" aria-label="清洗进度" hidden max="1"></progress>
+        <div id="empty" class="placeholder">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="4.5" y="5.5" width="15" height="13" rx="2"/><path d="M4.5 10h15m-9-4.5v13m4.5-13v13m-10.5-4.2h15"/></svg>
+          <strong>清洗结果将在这里出现</strong><p>生成的副本与原文件分开保存。</p>
+        </div>
+        <dl class="metrics" id="metrics" hidden>
+          <div><dt>输入行</dt><dd id="input-count">—</dd></div><div><dt>结果行</dt><dd id="output-count">—</dd></div>
+          <div><dt>删除空行</dt><dd id="removed-count">—</dd></div><div><dt>异常值（保留）</dt><dd id="invalid-count">—</dd></div>
+        </dl>
+        <div class="table-wrap" id="preview" hidden tabindex="0" role="region" aria-label="清洗后的工作簿预览"><table id="table"><caption>数据预览</caption><thead></thead><tbody></tbody></table></div>
+        <div class="result-file" id="result-file" hidden><div><small>输出文件</small><strong id="output-name"></strong></div><button id="output">在文件管理器中显示</button></div>
+        <details id="log-details" hidden><summary>运行日志</summary><pre id="logs"></pre></details>
+      </div>
+    </section>
+  </div>
+</main></body></html>

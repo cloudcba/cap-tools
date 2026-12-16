@@ -1,0 +1,44 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm,lstat} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {Catalog} from '../app/catalog.mjs';
+import {Automation} from '../app/automation.mjs';
+import {AutomationBridge} from '../app/automation-bridge.mjs';
+import {initializeCliBridge,rememberCliStartup} from '../app/cli-startup.mjs';
+import {createWorkshopCli} from '../app/workshop-cli.mjs';
+
+const exec=promisify(execFile);
+const cli=join(import.meta.dirname,'..','cli','cap-tools.mjs');
+test('default starts the real local CLI without granting calls or workshop access; Off persists across restart',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'cap-cli-startup-'));
+  let catalog,bridge;
+  t.after(async()=>{await bridge?.stop();catalog?.db.close();await rm(dir,{recursive:true,force:true});});
+  const start=async()=>{
+    catalog=await new Catalog(dir).open();
+    const auto=new Automation(catalog,{});
+    bridge=new AutomationBridge(dir,createWorkshopCli(null,x=>auto.dispatch(x)));
+    return initializeCliBridge(catalog,bridge);
+  };
+  const stop=async()=>{await bridge.stop();catalog.db.close();catalog=null;};
+  const query=async(...args)=>JSON.parse((await exec(process.execPath,[cli,'--data-dir',dir,...args])).stdout);
+  assert.equal(await start(),true);
+  const caps=await query('capabilities');
+  assert.equal(caps.workshop.enabled,false);
+  assert.ok(!caps.operations.includes('draft-new'));
+  assert.deepEqual(await query('list'),[]);
+  await stop();
+  await assert.rejects(lstat(join(dir,'agent-bridge.json')),e=>e.code==='ENOENT');
+  assert.equal(await start(),true,'application exit must not save an Off preference');
+  rememberCliStartup(catalog,false);
+  await stop();
+  assert.equal(await start(),false);
+  await assert.rejects(query('doctor','--json'),e=>e.code===2&&JSON.parse(e.stdout).error.code==='BRIDGE_NOT_CONNECTED');
+  await bridge.start();rememberCliStartup(catalog,true);
+  await stop();
+  assert.equal(await start(),true);
+  assert.equal((await query('doctor','--json')).next,'CHECK_PLUGIN_CLI_SUPPORT');
+});

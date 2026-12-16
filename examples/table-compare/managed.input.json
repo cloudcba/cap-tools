@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "clean-managed"
+      ],
+      "default": "clean-managed"
+    },
+    "csvFile": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1
+    },
+    "trim": {
+      "type": "boolean",
+      "default": true
+    },
+    "removeBlank": {
+      "type": "boolean",
+      "default": true
+    },
+    "dedupe": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "csvFile"
+  ]
+}

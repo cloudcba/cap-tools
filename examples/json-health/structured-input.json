@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "documents"
+  ],
+  "properties": {
+    "documents": {
+      "type": "array",
+      "maxItems": 12000,
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  }
+}

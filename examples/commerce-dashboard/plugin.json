@@ -1,0 +1,62 @@
+{
+  "manifestVersion": 1,
+  "id": "local.commerce-dashboard",
+  "name": "电商经营看板",
+  "description": "离线分析订单，按店铺、渠道和商品联动，查看订单明细。",
+  "version": "1.1.2",
+  "hostApi": "^1.0.0",
+  "icon": "ui/icon.png",
+  "ui": {
+    "entry": "ui/index.html",
+    "apiVersion": 1
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "main.mjs",
+    "export": "run"
+  },
+  "commands": [
+    {
+      "id": "summarize-csv",
+      "title": "计算经营摘要",
+      "inputSchema": "input.json",
+      "outputSchema": "output.json",
+      "timeoutMs": 12000,
+      "automation": {
+        "inputContract": {
+          "field": "csvFile",
+          "type": "tabular.csv",
+          "version": 1,
+          "transport": "file"
+        },
+        "outputContract": {
+          "field": "summary",
+          "type": "commerce.summary",
+          "version": 1
+        }
+      }
+    },
+    {
+      "id": "snapshot-csv",
+      "title": "生成经营看板快照（人民币）",
+      "inputSchema": "snapshot.input.json",
+      "outputSchema": "snapshot.output.json",
+      "timeoutMs": 15000,
+      "automation": {
+        "inputContract": {
+          "field": "csvFile",
+          "type": "tabular.csv",
+          "version": 1,
+          "transport": "file"
+        },
+        "outputContract": {
+          "field": "snapshotFile",
+          "type": "commerce.snapshot",
+          "version": 1,
+          "transport": "file"
+        }
+      }
+    }
+  ],
+  "category": "dashboard"
+}

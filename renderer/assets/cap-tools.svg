@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="216 167 876 876">
+  <title>Cap Tools</title>
+  <defs>
+    <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="470" y1="340" x2="420" y2="860">
+      <stop stop-color="#078E76"/>
+      <stop offset="1" stop-color="#005044"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="735" y1="260" x2="970" y2="517">
+      <stop stop-color="#004E43"/>
+      <stop offset="1" stop-color="#007762"/>
+    </linearGradient>
+  </defs>
+  <g id="ribbon">
+    <path fill="url(#stem)" d="M292 550C292 492 317 446 362 416L622 244C665 216 711 215 754 238L992 375C1009 385 1010 405 994 416L832 511C810 524 796 520 777 510L729 480C678 452 625 465 585 489C550 510 526 535 526 576V662C526 708 553 738 606 753L785 644C806 631 823 632 843 643L999 735C1021 748 1021 775 1000 789L701 973C670 992 638 994 606 977L358 835C315 811 292 771 292 723Z"/>
+    <path fill="url(#fold)" d="M526 576C528 451 576 311 622 261C657 220 704 211 754 238L992 375C1009 385 1010 405 994 416L832 511C810 524 796 520 777 510L729 480C678 452 625 465 585 489C550 510 526 535 526 576Z"/>
+    <path fill="#38BD79" d="M358 835C403 856 443 851 482 827L785 644C806 631 823 632 843 643L999 735C1021 748 1021 775 1000 789L701 973C670 992 638 994 606 977Z"/>
+  </g>
+</svg>

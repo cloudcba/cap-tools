@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型对话示例</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+  <header><p>CAP TOOLS / PLUGIN LAB</p><h1>模型对话示例</h1><p>调用你在系统中配置的模型。每次发送前，宿主都会让你确认接收方和消息。</p></header>
+  <section id="log" role="log" aria-label="插件对话"></section>
+  <form>
+    <label for="text">你的消息</label><textarea id="text" rows="3" maxlength="1000" required placeholder="例如：用三句话说明如何排查 CSV 字段缺失。"></textarea>
+    <footer><span id="status" role="status"></span><button id="clear" type="button">清空</button><button id="send">发送给系统模型</button></footer>
+  </form>
+</main>
+<script type="module" src="./chat.js"></script>
+</html>

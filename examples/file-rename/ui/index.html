@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="./tool.css"><script type="module" src="./tool.js"></script><title>批量文件改名</title></head>
+<body><main>
+  <p class="eyebrow">FILE TOOL / 02</p><h1>批量文件改名</h1><p class="subtitle">给文件批量加前缀。先看清变更，再确认执行。</p><span class="chip">本机运行 · 不递归</span>
+  <div class="split">
+    <section class="card"><h2>改名规则</h2><div class="file"><button id="pick">选择目录</button><p id="selected">未选择目录</p></div>
+      <label><span>文件名前缀</span><input id="prefix" maxlength="40" placeholder="例如：2026-11-"></label>
+      <div class="actions"><button id="preview" disabled>生成预览</button><button id="apply" class="primary" disabled>执行改名</button><button id="cancel" hidden>停止</button></div>
+      <progress id="progress" hidden max="1"></progress>
+    </section>
+    <section class="card"><h2>改动预览</h2><p id="status" class="muted" role="status">选择目录和前缀后生成预览。</p>
+      <div class="table-wrap"><table id="table" hidden><thead><tr><th>原标题</th><th>改名为</th><th>检查</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+</main></body></html>

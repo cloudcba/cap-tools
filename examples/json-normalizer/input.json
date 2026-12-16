@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 64000},
+    "indent": {"type": "integer", "enum": [2, 4], "default": 2}
+  },
+  "required": ["text"],
+  "additionalProperties": false
+}

@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "id": "structured-missing-rules",
+      "command": "profile-structured",
+      "input": {
+        "documents": [
+          {
+            "数量": 0,
+            "已发货": false,
+            "备注": null
+          },
+          {
+            "数量": 4,
+            "已发货": true,
+            "备注": "已复核"
+          }
+        ]
+      },
+      "expect": {
+        "count": 2,
+        "records": 2,
+        "fields": 3,
+        "missing": 1,
+        "allFields": 2
+      }
+    }
+  ]
+}

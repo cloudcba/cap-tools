@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "inputFile": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "sheetName": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "columns": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "dropEmpty": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "inputFile",
+    "sheetName",
+    "columns",
+    "dropEmpty"
+  ],
+  "additionalProperties": false
+}

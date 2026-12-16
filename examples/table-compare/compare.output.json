@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "outputFile": {
+      "type": "string",
+      "maxLength": 4096,
+      "minLength": 1
+    },
+    "protectedCells": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "firstRows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "secondRows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "added": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "removed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unchanged": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "added",
+        "removed",
+        "changed",
+        "unchanged"
+      ]
+    },
+    "addedHeaders": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "maxItems": 64
+    },
+    "removedHeaders": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "maxItems": 64
+    },
+    "reportRows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "preview": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "maxItems": 5
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "outputFile",
+    "protectedCells",
+    "firstRows",
+    "secondRows",
+    "counts",
+    "addedHeaders",
+    "removedHeaders",
+    "reportRows",
+    "preview"
+  ]
+}

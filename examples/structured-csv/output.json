@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "csvFile",
+    "rows",
+    "columns",
+    "bytes"
+  ],
+  "properties": {
+    "csvFile": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 512000
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "manifestVersion": 1,
+  "id": "local.csv-to-xlsx",
+  "name": "CSV 转 Excel",
+  "description": "将流程托管的 CSV 转为只包含文字单元格的 XLSX。",
+  "version": "1.0.0",
+  "hostApi": "^1.0.0",
+  "ui": {
+    "entry": "ui/index.html",
+    "apiVersion": 1
+  },
+  "runtime": {
+    "type": "python",
+    "entry": "main.py",
+    "export": "run"
+  },
+  "commands": [
+    {
+      "id": "convert",
+      "title": "转换为 Excel",
+      "inputSchema": "input.json",
+      "outputSchema": "output.json",
+      "timeoutMs": 12000,
+      "automation": {
+        "inputContract": {
+          "field": "csvFile",
+          "type": "tabular.csv",
+          "version": 1,
+          "transport": "file"
+        },
+        "outputContract": {
+          "field": "xlsxFile",
+          "type": "tabular.xlsx",
+          "version": 1,
+          "transport": "file"
+        }
+      }
+    }
+  ]
+}

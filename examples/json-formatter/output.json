@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "properties": {
+    "formatted": {"type": "string", "maxLength": 160000}
+  },
+  "required": ["formatted"],
+  "additionalProperties": false
+}

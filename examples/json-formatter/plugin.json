@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 1,
+  "id": "local.json-formatter",
+  "name": "JSON 格式化",
+  "description": "在左右编辑区格式化 JSON，保留大整数、键顺序及转义。",
+  "version": "1.0.1",
+  "hostApi": "^1.0.0",
+  "platforms": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "ui": {
+    "entry": "ui/index.html",
+    "apiVersion": 1
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "main.mjs",
+    "export": "run"
+  },
+  "commands": [
+    {
+      "id": "format",
+      "title": "格式化",
+      "inputSchema": "input.json",
+      "outputSchema": "output.json",
+      "timeoutMs": 5000,
+      "automation": {}
+    }
+  ]
+}

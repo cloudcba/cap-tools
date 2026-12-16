@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "properties": {
+    "directory": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "prefix": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 1
+    },
+    "proof": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 64
+    }
+  },
+  "required": [
+    "directory",
+    "prefix",
+    "proof"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "compare"
+      ],
+      "default": "compare"
+    },
+    "first": {
+      "type": "string",
+      "maxLength": 4096,
+      "minLength": 1
+    },
+    "second": {
+      "type": "string",
+      "maxLength": 4096,
+      "minLength": 1
+    },
+    "key": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1
+    }
+  },
+  "required": [
+    "first",
+    "second",
+    "key"
+  ]
+}

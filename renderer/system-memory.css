@@ -1,0 +1,31 @@
+.system-memory{display:grid;gap:14px;max-width:920px;margin:auto;text-align:left}
+.system-memory-head,.system-memory-toolbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.system-memory-head h1{margin-block:4px}
+.system-memory-head p,.system-memory-status{margin:0}
+.system-memory-head button{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.system-memory-head svg{width:16px;height:16px}
+.system-memory-toolbar{justify-content:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.system-memory-toolbar .chat-field{flex:1 1 200px;max-width:350px}
+.system-memory-list{display:grid;gap:8px}
+.system-memory-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--paper)}
+.system-memory-copy{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.system-memory-copy p{margin:4px 0 0}
+.system-memory-meta,.system-memory-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.system-memory-meta h2{margin:0;font-size:14px}
+.system-memory-empty{padding:14px;border:1px dashed var(--border);border-radius:8px;color:var(--dim)}
+.system-memory-dialog textarea{min-height:110px;resize:vertical;background:var(--soft);color:var(--ink);font:inherit;padding:8px;border:1px solid var(--border);border-radius:8px}
+.system-memory-form-status{margin:8px 0 0}
+.system-memory-form-status:empty{display:none}
+.system-memory-suggestions{display:grid;gap:10px;padding:14px;border:1px solid var(--border);border-radius:11px;background:var(--paper)}
+.memory-suggestions-head,.memory-suggestion-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.memory-suggestions-head>div,.memory-suggestion-row>div:first-child{flex:1 1 220px;min-width:0}
+.memory-suggestions-head h2{margin-bottom:4px}
+.memory-suggestion-mode[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+.memory-suggestions-rows{display:grid;gap:7px}
+.memory-suggestion-row{border-top:1px solid var(--line);padding:10px 0 2px}
+.memory-suggestion-body{font-size:13px;margin:3px 0;overflow-wrap:anywhere}
+.memory-suggestion-row h3{font-size:12px;color:var(--dim)}
+.memory-suggestion-row button,.memory-suggestion-mode{font-size:12px}
+.memory-suggestion-row .text-action{max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.memory-suggestion-source{font-size:12px;color:var(--dim)}
+.memory-suggestion-source p{margin:4px 0;overflow-wrap:anywhere}

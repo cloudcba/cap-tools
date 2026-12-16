@@ -1,0 +1,14 @@
+/* Embedded only; other AI chat dialogs use their own layout. */
+.insight-pane.insight-content{min-width:0;align-content:start;gap:11px;padding:14px}
+.insight-pane .insight-intro{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.insight-pane .insight-intro h2{margin:0;font-size:18px}
+.insight-pane .insight-close{flex:none;padding:4px 8px}
+.insight-pane .insight-head .meta{margin:0}
+.insight-pane .insight-status{margin:0}
+.insight-pane .insight-selectors{grid-template-columns:minmax(0,1fr);gap:6px}
+.insight-pane .insight-section{padding:10px}
+.insight-pane .insight-section h3{font-size:13px}
+.insight-pane .insight-section .chat-field{margin:0}
+.insight-pane .insight-section .meta{margin:0;overflow-wrap:anywhere}
+.insight-pane .insight-section textarea{resize:vertical}
+.insight-pane .insight-fields{max-height:100px;overflow:auto}

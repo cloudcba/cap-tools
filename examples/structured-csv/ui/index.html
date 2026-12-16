@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>结构化数据转 CSV</title><link rel="stylesheet" href="./tool.css">
+  <script type="module" src="./tool.js"></script>
+</head>
+<body>
+<main>
+  <header><p class="tag">表格工具 · 01</p><h1>结构化数据转 CSV</h1>
+    <p>输入带表头的二维 JSON，生成可交给下一步的 UTF-8 CSV。</p></header>
+  <section class="sheet">
+    <label for="source">源数据 <small>columns 为列名，rows 为二维数组</small></label>
+    <textarea id="source" maxlength="220000" rows="12" spellcheck="false" placeholder='{"columns":["编号","数量"],"rows":[["0001",2]]}'></textarea>
+    <div class="actions"><button id="example">载入示例</button><button id="reveal" disabled>定位 CSV 文件</button>
+      <button id="convert" class="primary">生成 CSV</button></div>
+    <p id="status" role="status">等待输入。</p>
+  </section>
+  <p class="hint">限 32 列、1,000 行、512 KB。长编号请用 JSON 字符串。需要在表格里保留文本与前导零时，使用「CSV 转 Excel」流程。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "proof": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 64
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "properties": {
+          "fromName": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "toName": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "conflict": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fromName",
+          "toName",
+          "conflict"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "proof",
+    "count",
+    "rows"
+  ],
+  "additionalProperties": false
+}

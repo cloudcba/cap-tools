@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JSON 数据体检</title><link rel="stylesheet" href="./report.css"><script type="module" src="./report.js"></script></head>
+<body><main>
+<header class="masthead"><div class="wordmark"><img src="./icon.png" alt=""><span>JSON 数据体检 <small>DATA QUALITY / WORKSPACE</small></span></div><span class="local"><i></i> 仅在本机处理</span></header>
+<section class="opening"><div><p class="kicker">结构 · 类型 · 字段覆盖</p><h1>看清 JSON 数据质量</h1><p class="lead">粘贴 JSON 找出缺失和类型混用。内容只在本机处理。</p></div>
+<div class="orbital" aria-hidden="true"><span>STRUCTURE</span><b>{ <i>✓</i> }</b><small>清晰结构 · 可靠数据</small></div></section>
+<p id="host-required" class="host-required" role="status"><strong>请在 Cap Tools 中打开此插件。</strong> 普通浏览器不具备本机执行接口。内置版无需导入；若使用单独发放的 ZIP，请从「插件管理」导入。</p>
+<div class="workarea">
+<section class="source surface" aria-labelledby="input-title">
+  <div class="title"><div><p class="index">01 / DATA SOURCE</p><h2 id="input-title">源 JSON</h2></div><button type="button" id="sample" class="quiet" disabled>填入样例</button></div>
+  <label for="text" class="sr-only">源 JSON</label><textarea id="text" autocomplete="off" spellcheck="false" maxlength="160000" placeholder='[{"订单":"SO-1001","数量":4}]'></textarea>
+  <div class="source-foot"><div class="source-hints"><p>支持对象、数组或单个 JSON 值。勿粘贴密码或令牌。</p><small>Ctrl / ⌘ + Enter</small></div><button type="button" id="run" disabled>生成体检报告 <span aria-hidden="true">↗</span></button></div>
+</section>
+<section class="report surface" aria-labelledby="report-title">
+  <div class="title"><div><p class="index">02 / QUALITY REPORT</p><h2 id="report-title">数据概览</h2></div><span id="root" class="root-tag" hidden></span></div>
+  <p id="status" class="status" role="status">可填入样例，体验一次完整的数据体检。</p>
+  <div id="placeholder" class="placeholder"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="8" width="34" height="32" rx="8" stroke="currentColor" stroke-width="1.5"/><path d="M14 25h7l4-8 4 13 3-5h3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>报告在这里生成</strong><span>粘贴 JSON，或填入样例开始检查。</span></div>
+  <div id="report" hidden><p id="stale" class="stale" role="status" hidden>输入已变更，下方仍是上一次的结果。重新生成后才会更新。</p>
+    <dl class="metrics"><div><dt>顶层项</dt><dd id="count"></dd></div><div><dt>字段</dt><dd id="fields"></dd></div><div><dt>完整字段</dt><dd id="complete"></dd></div><div><dt>缺失单元格</dt><dd id="missing"></dd></div></dl>
+    <div class="report-block"><h3>结构分布</h3><div id="types"></div></div>
+    <div class="report-block"><h3>字段覆盖 <small>缺失最多排在前面</small></h3>
+      <div class="field-filters"><label class="field-search"><span class="sr-only">搜索已展示字段</span><input id="field-query" type="search" placeholder="搜索字段" maxlength="100"></label><label class="missing-filter"><input id="missing-only" type="checkbox">只看缺失</label></div>
+      <p id="field-count" class="footnote" role="status"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="字段覆盖率"><table><thead><tr><th scope="col">字段</th><th scope="col">填充率</th><th scope="col">缺失</th><th scope="col">类型</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="footnote" id="limitation"></p>
+    </div>
+  </div>
+</section>
+</div>
+</main></body></html>

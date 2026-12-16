@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JSON 整理</title><link rel="stylesheet" href="./tool.css">
+  <script type="module" src="./tool.js"></script>
+</head>
+<body>
+<main>
+  <div class="intro"><span class="tag">DATA TOOL / JS</span><h1 id="name">JSON 整理</h1><p>在本机整理结构，保留大整数与原始键顺序。</p></div>
+  <div class="controls">
+    <label for="indent">缩进</label><select id="indent"><option value="2">2 个空格</option><option value="4">4 个空格</option></select>
+    <button id="example">载入示例</button><div class="spacer"></div>
+    <button id="cancel" hidden>停止</button><button class="primary" id="format">格式化</button>
+  </div>
+  <div class="editors">
+    <section><label class="pane-title" for="source">输入 JSON <small id="count">0 字符</small></label>
+      <textarea id="source" maxlength="64000" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='粘贴 JSON，或先载入示例'></textarea></section>
+    <section><div class="pane-title"><label for="output">格式化结果</label><button id="select" type="button" disabled>选中结果</button></div>
+      <textarea id="output" readonly spellcheck="false" placeholder="输出会显示在这里"></textarea></section>
+  </div>
+  <div class="footer"><p id="status" role="status">准备就绪。</p><p>成功结果会保存在本机运行历史。请勿粘贴密钥或其他敏感信息。</p></div>
+</main>
+</body>
+</html>

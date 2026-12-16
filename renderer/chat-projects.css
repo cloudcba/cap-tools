@@ -1,0 +1,27 @@
+.chat-projects-heading{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 9px;color:var(--dim);font-size:11px;font-weight:650}
+.chat-project-head,.chat-project-thread{display:flex;align-items:center;min-width:0;gap:2px}
+.chat-project-name{display:flex;align-items:center;min-width:0;gap:6px;flex:1;text-align:left;min-height:28px;padding:3px 4px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.chat-project-name span,.chat-project-folder{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-project-name .icon{width:12px;height:12px;flex:none;transition:transform .14s ease}
+.chat-project-name[aria-expanded=true] .icon{transform:rotate(90deg)}
+.chat-project-folder{padding:1px 4px 5px 23px;color:var(--dim);font-size:13px;line-height:1.4}
+.chat-project-threads{padding-left:14px}
+.chat-project-thread .chat-recent{min-width:0;flex:1}
+.chat-project-mini{display:grid;place-items:center;width:24px;height:24px;min-height:24px;flex:none;padding:0;border:0;border-radius:6px;background:none;color:var(--dim);cursor:pointer;list-style:none}
+.chat-project-mini::-webkit-details-marker{display:none}
+.chat-project-mini .icon{width:14px;height:14px}
+.chat-project-mini:hover,.chat-project-name:hover,.chat-project-choice:hover{background:color-mix(in srgb,currentColor 8%,transparent);color:inherit}
+.chat-project-move{opacity:0}
+.chat-project-thread:hover .chat-project-move,.chat-project-thread:focus-within .chat-project-move{opacity:1}
+.chat-project-menu-items{display:grid;padding:2px 3px 4px;gap:1px;border-radius:6px}
+.chat-project-head:has(.chat-project-menu[open]){flex-wrap:wrap;align-items:start}
+.chat-project-head:has(.chat-project-menu[open]) .chat-project-menu{display:grid;justify-items:end;flex-basis:100%;margin-top:-2px}
+.chat-project-menu[open] .chat-project-mini{background:color-mix(in srgb,currentColor 8%,transparent)}
+.chat-project-choice{min-height:28px;padding:4px 8px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.chat-project-dialog{box-sizing:border-box;width:min(380px,calc(100% - 32px));padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.chat-project-dialog::backdrop{background:#15132773}
+.chat-project-dialog h3{margin:0 0 8px}
+.chat-project-dialog p{margin:0 0 14px;font-size:13px;color:var(--dim)}
+.chat-project-dialog label{display:grid;gap:6px;font-size:13px}
+.chat-project-dialog input,.chat-project-dialog select{width:100%;box-sizing:border-box}
+.chat-project-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}

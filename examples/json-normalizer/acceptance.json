@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "id": "structured-record-count",
+      "command": "format-structured",
+      "input": {
+        "source": "[{\"数量\":0,\"已发货\":false},{\"数量\":3,\"已发货\":true}]"
+      },
+      "expect": {
+        "count": 2
+      }
+    },
+    {
+      "id": "structured-duplicate",
+      "command": "format-structured",
+      "input": {
+        "source": "[{\"duplicate\":1,\"duplicate\":2}]"
+      },
+      "reject": true
+    },
+    {
+      "id": "format-preserves-order",
+      "command": "format",
+      "input": {
+        "text": "{\"quantity\":0,\"verified\":false}",
+        "indent": 2
+      },
+      "expect": {
+        "formatted": "{\n  \"quantity\": 0,\n  \"verified\": false\n}"
+      }
+    },
+    {
+      "id": "format-bad-json",
+      "command": "format",
+      "input": {
+        "text": "{"
+      },
+      "reject": true
+    }
+  ]
+}

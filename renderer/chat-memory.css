@@ -1,0 +1,11 @@
+.chat-memory-manager{display:grid;gap:12px}
+.chat-memory-manager h3{margin:0;font-size:14px}
+.chat-memory-manager p,.chat-memory-status{margin:2px 0 0}
+.chat-memory-manager textarea{min-height:110px;resize:vertical;box-sizing:border-box;background:var(--soft);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:10px;font:inherit}
+.chat-memory-group{display:grid;gap:4px}
+.chat-memory-group>h3{margin:4px 0}
+.chat-memory-row{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)}
+.chat-memory-row>strong{min-width:0;overflow-wrap:anywhere}
+.chat-memory-actions{display:flex;gap:5px;flex:none}
+.chat-memory-empty{color:var(--dim)}
+.chat-memory-preview{margin-top:8px}

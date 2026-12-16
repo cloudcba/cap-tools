@@ -1,0 +1,18 @@
+/* Desktop chrome stays draggable; actual controls never become drag targets. */
+body > header{-webkit-app-region:drag;gap:12px;background:color-mix(in srgb,var(--paper) 87%,transparent);box-shadow:inset 0 -1px color-mix(in srgb,var(--edge-light) 50%,transparent)}
+body > header button{-webkit-app-region:no-drag}
+.breadcrumb{gap:9px}
+.breadcrumb strong{font-size:13px;letter-spacing:.015em}
+#rail-toggle{width:30px;height:30px;border-radius:8px;margin-left:-5px;margin-right:2px}
+#rail-toggle .icon{width:16px;height:16px}
+#rail-toggle:hover{background:var(--soft);color:var(--ink)}
+.rail-title-strip{display:none}
+body.platform-darwin aside{padding-top:0}
+.platform-darwin .rail-title-strip{display:block;-webkit-app-region:drag;height:44px;flex:none;margin:0 -12px -13px}
+.platform-darwin.rail-collapsed:not(.plugin-focus) > header{padding-left:37px}
+.platform-darwin.plugin-focus > header{padding-left:108px}
+.platform-win32 > header{padding-right:calc(clamp(14px,2vw,28px) + max(0px, 100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 139px))))}
+.platform-win32 .rail-title-strip{display:block;-webkit-app-region:drag;height:16px;flex:none;margin:-17px -12px -15px}
+.platform-win32.is-fullscreen > header{padding-right:clamp(14px,2vw,28px)}
+@media(prefers-reduced-transparency:reduce){body > header{background:var(--paper);backdrop-filter:none}}
+@media(forced-colors:active){body > header{background:Canvas;backdrop-filter:none}}

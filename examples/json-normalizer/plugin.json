@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 1,
+  "id": "local.json-normalizer",
+  "name": "JSON 整理",
+  "description": "规范 JSON 排版，为自动化流程生成受控文本产物。",
+  "version": "1.1.1",
+  "hostApi": "^1.0.0",
+  "platforms": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "ui": {
+    "entry": "ui/index.html",
+    "apiVersion": 1
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "main.mjs",
+    "export": "run"
+  },
+  "commands": [
+    {
+      "id": "format",
+      "title": "格式化",
+      "inputSchema": "input.json",
+      "outputSchema": "output.json",
+      "timeoutMs": 5000,
+      "automation": {
+        "output": "formatted",
+        "media": "json-text"
+      }
+    },
+    {
+      "id": "format-structured",
+      "title": "解析为结构化记录",
+      "inputSchema": "structured-input.json",
+      "outputSchema": "structured-output.json",
+      "timeoutMs": 5000,
+      "automation": {
+        "outputContract": {
+          "field": "records",
+          "type": "json.records",
+          "version": 1
+        }
+      }
+    }
+  ]
+}

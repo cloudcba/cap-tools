@@ -1,0 +1,81 @@
+{
+  "name": "cap-tools",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Windows / macOS 本地插件工具工作台",
+  "main": "app/main.mjs",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs",
+    "typecheck:plugin-sdk": "tsc --strict --noEmit --target es2022 --module nodenext test/fixtures/plugin-sdk-consumer.ts",
+    "test:plugin-sdk": "npm run typecheck:plugin-sdk && node --test test/plugin-sdk.test.mjs test/plugin-sdk-package.test.mjs test/plugin-appearance.test.mjs test/plugin-contract.test.mjs test/workshop.test.mjs test/host-channels.test.mjs test/automation.test.mjs test/commerce-workflow.test.mjs",
+    "pack:mac": "electron-builder --mac dmg --arm64 --x64",
+    "pack:win": "electron-builder --win nsis --x64",
+    "pack:plugin": "node tools/pack-plugin.mjs",
+    "check:plugin": "node tools/check-plugin.mjs",
+    "scaffold:plugin": "node tools/create-plugin.mjs"
+  },
+  "dependencies": {
+    "@jitl/quickjs-singlefile-cjs-release-sync": "0.32.0",
+    "ajv": "8.20.0",
+    "js-yaml": "4.3.2",
+    "quickjs-emscripten-core": "0.32.0",
+    "yauzl": "3.3.1"
+  },
+  "devDependencies": {
+    "electron": "43.8.13",
+    "electron-builder": "26.15.1",
+    "typescript": "5.9.3"
+  },
+  "build": {
+    "appId": "com.cloudcba.cap-tools",
+    "productName": "Cap Tools",
+    "afterPack": "./build/pack-cli-runtime.mjs",
+    "files": [
+      "app/**",
+      "renderer/**",
+      "docs/agent-guide.md",
+      "!**/__pycache__/**"
+    ],
+    "extraResources": [
+      {"from":"cli","to":"cli","filter":["cap-tools.mjs","wire.mjs","README.md"]},
+      {
+        "from": "examples",
+        "to": "examples",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns"
+    },
+    "win": {
+      "icon": "build/icon.ico"
+    },
+    "linux": {
+      "icon": "renderer/assets/cap-tools.png"
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "oneClick": false,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": ["en_US", "zh_CN"],
+      "include": "build/installer.nsh"
+    },
+    "asarUnpack": [
+      "app/py-wrapper.py",
+      "app/js-wrapper.cjs"
+    ]
+  }
+}
