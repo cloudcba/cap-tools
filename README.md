@@ -1,158 +1,54 @@
-# Cap Tools · 个人工具台
+# Cap Tools
 
-项目自研源码采用 [MIT](LICENSE)。随项目提供的第三方组件保留各自的许可证和声明，见 [第三方许可说明](THIRD_PARTY_NOTICES.md)。
+**English** · [简体中文](README.zh-CN.md)
 
-当前开发版：对话可搜索标题和本地消息正文，并支持[全局与项目记忆](docs/chat-memory.md)；[插件可经确认使用系统模型](docs/plugin-model.md)；插件管理新增「连接器」，支持[飞书官方 Lark CLI](docs/feishu-connector.md)，群 Webhook 通知位于系统「对话通道」；电商看板流程可按次读取已明确授权的同一份 CSV 文件。
+Cap Tools is a local desktop workbench for turning scripts into tools people can use and agents can call. It runs on Windows and macOS, and each plugin can ship its own interface, runtime code, and input and output contracts without changing the host app.
 
-> v0.3.0：新增[项目内自主](docs/project-agent.md)，按对话授权后可在绑定目录内读取文本、新建文件并执行隔离的 JavaScript。对话里可查看已连接任务的执行时间线和结果；单脚本与单插件命令支持[五段式 Cron](docs/script-schedules.md)；[本机 Agent CLI](docs/agent-tools.md)增加首次接入引导。CLI 随工作台默认开启，手动关闭的选择会保留；声明且符合条件的命令默认对本机 CLI 开放；流程和计划仍需授权。Windows/macOS 安装包须另行构建和真机验收。
+- **Use tools from a desktop interface.** Built-in examples include spreadsheet cleanup, batch file renaming, a commerce dashboard, and a product artwork studio.
+- **Call eligible tools from a local CLI.** Codex and other agents can discover commands, inspect their input schemas, validate requests, and read results. Routine plugin runs do not require a model.
+- **Build and share plugins.** Start from a UI-only or UI + CLI template. Preview and test changes in the workshop, then export a plugin ZIP or publish it locally after review.
+- **Run repeatable work on a schedule.** Run a reviewed script or plugin command on demand or schedule it using five-field cron. Task proposals are reviewed in the desktop app.
 
-> v0.2.13：统一对话与工作台侧栏，SQL／脚本草稿可以在同一对话的右侧面板查看；新增安全 Markdown、代码复制及较窄窗口的抽屉布局。
+## Run from source
 
-> v0.2.12：Codex 可读取本机实际模型和推理档位；「新对话 → 数据源」可接 AI Insight Open API v1，查看字段、起草并经确认执行只读查询。见 [AI Insight 数据源](docs/insight-data.md)。
-
-> v0.2.11：新增受管文件交接、可独立调用的 Python 插件命令和按本地时间的每日／每周计划。示例支持结构化数据转 CSV，再转 Excel。
-
-> v0.2.10：新增[插件输入输出协议 v1](docs/plugin-io-contract.md)，提供两个可用结构化 JSON 直接衔接的示例；不新增流程编辑器。
-
-> v0.2.9：定时任务可直接选择已授权的单个插件命令，先试跑再启用；统一 CLI 增加输入校验。旧两步流程保持不变。参见 [定时任务](docs/script-schedules.md)。
-
-Cap Tools 把在本机反复使用的脚本包装成桌面工具。每个插件随包提供自己的 HTML 页面和脚本，新增插件无需修改宿主。宿主使用 Electron，目录和历史存在本机 SQLite；业务数据库按插件分开。本项目为自研首个开发版本，未复制 ZTools 主仓源码。
-
-
-工作台支持「工具型／看板型／设计型」分组，新内置插件包括 [电商经营看板](examples/commerce-dashboard/README.md)、[表格清洗与比对](examples/table-compare/README.md)、[商品素材工坊](examples/product-art-studio/README.md)。旧版没有分类的插件仍作为工具型显示。
-
-## v0.2.8：本机会话、定时脚本与桌面标识
-
-- 侧栏「新对话」支持多会话、历史、重命名、删除和模型选择。会话保存在本机 SQLite；连接密钥及临时文件内容不随会话写入。[会话与模型](docs/model-sources.md)
-- 「定时任务」可以选经审阅的单文件脚本，保存为暂停计划，再运行一次或明确启用。可链接原对话，不把模型的回复自动当成可执行代码。[脚本任务](docs/script-schedules.md)
-- Windows 安装器、应用和桌面快捷方式，macOS 应用和 Linux 窗口使用新标识。[图标说明](docs/branding.md)
-
-## v0.2.7：插件升级与故障恢复
-
-- 跨 SQLite 数据版本的插件先登记，再由用户在插件管理确认切换；只在副本上执行声明式迁移，原数据库和历史数据代保留。[数据库说明](docs/plugin-database.md)
-- 无法确认的进程或运行结果跨重启继续阻止同插件执行；相关计划暂停，核对后可手动解除。[运行器说明](docs/process-lifecycle.md)
-- 运行环境可查看和清理工作台自己创建的未使用 Python 环境，交付工具可区分导入、依赖准备和可信插件的合成样例。[Python 环境](docs/python-environment.md) · [交付自检](docs/delivery-self-check.md)
-
-## v0.2.6：插件故障排查交接
-
-在「运行记录」的失败、超时或中断记录上选「交给 Agent 排查」。先审阅脱敏材料，再选择复制或保存 Markdown；不会自动上传或重跑。
-
-## v0.2.5：模型接入配置
-
-「AI 对话」把供应商与接入类型分开。OpenAI → Codex App Server 的模型 ID 可用默认值、内置下拉或自定义。保存前可检查连接；Codex 可另发短消息实测所选模型。[模型配置](docs/model-sources.md)
-
-## v0.2.4：Python 插件独立环境
-
-插件的 Python 依赖可以和 ZIP 一起离线交付。已自带依赖的 Excel 清洗 v1.0.4 可在「插件管理 → ···」准备独立环境。已有旧版时，新版先登记，只有准备成功且明确切换后才启用。提供适用于实际导出 ZIP 的严格自检。[操作与交付文档](docs/python-environment.md)
-
-## v0.2.3：关联进程清理
-
-插件运行完成、停止或超时会处理受管理的子进程。不能确认清理时标记为「已中断」，不执行同插件的后续排队任务。停止不能撤销已经发生的业务操作。见[运行器说明](docs/process-lifecycle.md)。
-
-## v0.2.2：插件业务数据备份和恢复
-
-在「插件管理」选择支持 SQLite 的插件，从「···」备份或恢复业务库。恢复前保留现状副本；校验插件身份、数据版本和完整性。不涉及工作台历史或外部文件。详见[插件业务库使用说明](docs/plugin-database.md)。
-
-## v0.2.1：AI 对话、开放 CLI与桌面体验
-
-- 在「AI 对话」输入框旁直接换模型、配置连接；支持 Codex App Server、阿里云百炼千问和自定义 OpenAI 兼容 API。保存前可测试连接。模型对话与插件工坊隔离，不自动执行或发布插件。见[模型连接与认证](docs/model-sources.md)。
-- 外部调用入口现在名为「开放 CLI」。外部 Agent 可用本机 CLI 提议任务；桌面用户审阅后才保存流程，定时计划初始暂停。见 [开放 CLI 指南](docs/agent-tools.md)。
-- 工作台顶部整合原生窗口操作与导航。Windows 不显示默认应用菜单；macOS 保留系统应用、编辑和窗口操作。Windows 安装可选添加桌面快捷方式；[查看安装步骤](docs/installers.md)。
-
-## 从源码启动
-
-需要 Node.js 22.13+、npm；运行 Excel 插件另需 Python 3.10+。文件改名插件无需 Python。
+Requires **Node.js 22.13+** and npm. Python-based plugins such as the Excel cleaner require **Python 3.10+**.
 
 ```sh
+git clone https://github.com/cloudcba/cap-tools.git
+cd cap-tools
 npm ci
 npm start
 ```
 
-运行 Python 工具时，可在「运行环境」选择已安装的 Python 3.10+；不指定时按绝对 PATH 目录查找。环境变量 `CAP_TOOLS_PYTHON` 优先，指定失败不静默回退。v1.0.4 Excel 的依赖由「插件管理」按版本离线准备；旧插件继续支持手动配置的可信虚拟环境。宿主不静默安装 Python 或修改全局环境。
+This repository currently publishes source code. To build an installer on the target platform, run `npm run pack:mac` or `npm run pack:win`. See the [installer guide](docs/installers.md) for platform-specific details.
 
-构建脚本：目标 macOS 执行 `npm run pack:mac`，目标 Windows 执行 `npm run pack:win`。正式分发前须完成签名、macOS 公证和真机验收。
+## Try a plugin
 
-## 两个内置工具
+In **Plugin Management**, import the [JSON Formatter](examples/json-formatter/README.md) from the `examples/json-formatter` directory. It runs locally and gives you a small example of a plugin with its own page.
 
-- **Excel 清洗**：选择 .xlsx、指定表及数量列，输出预览和新副本，不覆盖原件。空值保持为空，非数字保留并计数，含公式的工作表不允许自动删行。插件的业务 SQLite 仅记录清洗数量，不存工作簿内容。
-- **批量文件改名**：先预览，再确认给所选目录内的普通文件加前缀；不递归，不覆盖已有文件。文件系统需支持硬链接。若执行中止或文件系统出错，不自动重跑或撤销已经完成的改名，先核对文件和日志。
-
-到「插件管理」可以导入本地目录或 ZIP、启用、停用、收藏及切换已安装的版本。ZIP 根目录应包含 `plugin.json`。运行记录会保留状态、错误和插件输出；升级 0.1.1 保留现有历史数据库，内置插件的新版不会覆盖自定义或已手工回退的版本；打开结果文件只定位到该次执行的受控产物，不直接启动产物。
-
-## 安全和开发范围
-
-0.1.5 重做工作台和插件管理：工作台显示来自本机数据库的收藏、最近使用和运行动态；插件管理集中导入和版本操作。侧栏可折叠并记住状态，随系统切换浅色／深色；macOS 使用系统侧栏磨砂，其他系统使用应用内磨砂。Excel 清洗把参数和结果预览并栏显示，窄窗口下自动改为上下排列。
-
-插件依然必须声明自己的 `ui.entry`；可加 `"icon": "ui/icon.png"`（24–256 像素正方形 PNG，最多 32 KiB），让工作台、收藏和插件管理显示该图标，不需要改宿主。没带图标的旧插件仍可使用。插件详情的「维护与版本 → 导出 ZIP」可导出当前版本并在其他设备重新导入，包内不含工作台业务库、设置、运行记录或输出文件，不覆盖同名文件。
-
-卸载采用可恢复方式：「插件管理 → 卸载」会移除运行入口，保留已校验的本地插件包、设置、业务库、执行结果和历史，不用于回收磁盘空间。执行中或排队的任务须先结束。可从「已卸载」恢复原版本，也可重新导入原包或与现有业务库兼容的新版本。卸载的内置插件不会在重启后自动装回。
-
-0.1.4 起，安装在登记完成前被中断，重启会清理有记录的临时目录；已经移动却尚未登记的包会隔离，随后可正常重新导入，原有版本仍可用。已经登记的版本不会被清理。旧版遗留的未登记插件可重新导入原包；比对内容完全一致后才登记，不会覆盖已有目录。
-
-**只安装自己写的或可信来源的插件。** 页面不直接获得 Node、完整 IPC 或任意 SQL；插件脚本独立运行但拥有当前用户的系统权限，不是恶意代码沙箱。运行期间会记录插件主动发出的日志，请在插件开发中避免打印机密。关闭页面不停止任务；关闭工作台前请等待或取消任务。同一插件串行、全局最多并行两个；接受任务前持久化队列记录，但输入保留在本次会话内。强制退出后未结束记录会标记为中断，不自动重跑。已开始或正在停止的写操作应先人工核对。
-
-`npm test` 覆盖插件注册、独立页面契约、真实脚本、运行器协议和 SQLite。在目标系统仍须验证桌面窗口、对话框、安装和原生进程行为。详见[插件开发约定](docs/plugins.md)和[验收清单](docs/acceptance.md)。
-
-在侧栏底部打开「设置与帮助 → 帮助 → 开发指南」，或从插件工坊直达，可离线查看插件契约、规划任务和验收说明，也可以下载同一份 [Markdown](docs/agent-guide.md) 交给开发 Agent。这不开放外部执行权限。
-
-## 第三个独立插件与模板
-
-第三方开发者及 Codex 先看[第一个 Cap Tools 插件](docs/plugin-quickstart.md)：选「仅界面」或「界面 + CLI」，生成、测试并验证 ZIP。
-
-`examples/json-formatter` 是独立可导入插件，不修改宿主加载器，不会被自动安装。打开「导入目录」选择它，即可使用左右编辑区。也可在仓库执行：
+To scaffold your own UI + CLI plugin:
 
 ```sh
-npm run scaffold:plugin -- ./my-tool local.my-tool "我的工具"
+npm run scaffold:plugin -- ./my-tool local.my-tool "My Tool" --template cli
 ```
 
-此命令生成一个能运行的插件起点，拒绝覆盖现有目录。导入后可替换页面、业务脚本和输入输出契约。成功的 JSON 结果会进入本机历史，请勿粘贴密钥；项目不联网格式化。
+Open the new folder in the desktop app or follow the [plugin quickstart](docs/plugin-quickstart.md), which covers validation, ZIP packaging, and fixture tests.
 
-## Agent CLI 与间隔调度（0.1.6）
+## Documentation
 
-1. 在「开放 CLI」点击「安装两个演示插件」。「JSON 数据体检」也可从插件管理独立打开，填入样例后生成结构分布和字段覆盖报告，**无须启用 CLI 或授权**。
-2. 如需自动化，在「指令授权」逐条允许「JSON 整理 · 格式化」和「JSON 数据体检 · 生成数据体检报告」。新建两步流程，依次选择整理和体检。选择流程、填样例参数，点「运行一次」，或显式启用间隔计划。
-3. 如需让本机 Agent 调用，在「开放 CLI」显式启用 CLI。界面提供带准确路径的指令。CLI 需要 Node.js 22.13+，仅当前工作台会话启用。
+Most detailed guides are currently written in Simplified Chinese.
 
-在源码目录运行示例（发行包的 CLI 脚本位置以界面为准）：
+| Topic | Guide |
+| --- | --- |
+| Build your first plugin | [Plugin quickstart](docs/plugin-quickstart.md) |
+| Integrate a plugin page with the host | [Plugin SDK v1](docs/plugin-sdk-v1.md) |
+| Connect Codex or another local agent | [Agent CLI](docs/agent-tools.md) |
+| Run scripts and schedule tasks | [Script tasks](docs/script-schedules.md) |
+| Understand the host and runtime | [Architecture](docs/architecture.md) |
+| Read the full project overview and version notes | [简体中文 README](README.zh-CN.md) |
 
-```sh
-node cli/cap-tools.mjs list
-node cli/cap-tools.mjs describe local.json-normalizer format
-node cli/cap-tools.mjs run local.json-normalizer format < input.json
-node cli/cap-tools.mjs flows
-node cli/cap-tools.mjs flow <流程ID> < input.json
-node cli/cap-tools.mjs status <运行ID>
-node cli/cap-tools.mjs result <运行ID>
-node cli/cap-tools.mjs cancel <运行ID>
-```
+## Safety and license
 
-`input.json` 是参数对象，例如 `{"text":"[1,2,3]"}`。PowerShell 可用 `Get-Content -Raw .\input.json | node ...`。CLI 不接入模型，不开放任何网络端口；同一操作系统账户下使用当前会话临时加密的本地队列文件。自定义数据目录时使用 `--data-dir`，不要设为共享目录。
+Only install plugins from sources you trust. Plugin scripts can run with your local account's permissions; they are not a security sandbox for untrusted code. The CLI connects locally and does not expose a network port.
 
-CLI 不能授予指令权限或创建、编辑定时计划；只查看、取消自己从 CLI 启动的运行。受控产物 ID 绑定本次流程，不接受调用者指定的文件路径或其他运行的产物。审计不记录原始请求正文及脚本日志；**计划参数与生成结果会保留在本机**，不要用于保存密钥。已启动脚本不保证撤权后能逆转其行为，撤权会拦截尚未启动和后续环节。第三方脚本仍以本机账户运行，不是系统级沙箱。
-
-应用关闭、重启、休眠期间错过的触发，以及前一轮还在执行的触发，会跳过并留记录。不会同时重复运行或静默补跑；脚本及单插件任务可用高级五字段 Cron；两步流程仍按间隔调度，后台常驻与多于两步的流程未开放。Windows/macOS 实机仍待验收。
-
-输出不符合插件声明时，任务会显示失败并提示核对文件或业务数据再重试。插件可能已执行写入，失败并不表示回滚。停止或超时会尽量收束宿主管理的直接运行器，但不等于系统级进程树隔离。
-
-## 插件工坊（0.1.7）
-
-在「插件工坊」从模板创建一个草稿，或选择当前已安装版作为新版本的起点。打开草稿目录，复制交接说明到外部 Codex 或编辑器修改；只编辑草稿的 plugin/，不会直接改动已安装版。
-
-修改后回到软件校验清单并审阅变化。只读预览可打开经过校验的独立 HTML 页面，但不允许读写文件、执行插件命令或修改插件设置。需要试跑时使用合成参数，用户明确确认后才运行：首版只支持不要求文件路径、交互确认或插件数据库的可信 JS 指令。试跑不是系统级沙箱，结果仅保存在本机草稿记录。
-
-通过校验后，可以单独导出 ZIP，或确认发布到本机。已批准动作使用对应的校验快照；草稿修改后须重新校验。不会替换同版本、覆盖已变化的基线、上传外部服务或自动授予流程及计划权限。外部 Agent 可以用 `draft-publish` 发起本机发布确认。应用内对话与工坊分离，不能直接改草稿或发布。
-
-## 插件全屏与交付（0.1.8）
-
-- 已安装插件、草稿预览的顶栏支持「专注」隐藏侧栏、「全屏」进入系统全屏；可用 Esc 或顶栏按钮退出。切回其他工作台页面恢复插件专注前的布局。
-- 从「插件管理 → 选中插件 → 维护与版本 → 用 Codex 开发新版本」进入预选现有基线的草稿表单。仍使用外部 Codex；不自动发布，日常运行不需要模型。
-- 拿到插件 ZIP 应在 Cap Tools 桌面端导入，不在普通浏览器打开 index.html；先用包内 README 和合成样例自测。开发仓库可运行 `npm run check:plugin -- 路径.zip` 对实际交付 ZIP 做干净导入检查，不执行代码。
-
-## 开发区、升级验收与关闭偏好（0.1.9）
-
-- 在插件管理点「用 Codex 开发新版本」会打开或创建独立开发区，使用已安装的当前版本作基线。开发代码不会覆盖正式版。已发布草稿仍可继续改；回到工坊会检查变动，也可手动点「检测开发改动」。已有改动可通过「带改动生成下一版本」复制过去；已发布版本不能用新内容导出同版本的包。
-- 校验后可逐行审阅文本变更，并看命令、参数、依赖、SQLite 声明以及引用旧版的授权／流程／调度。发布要手动确认。已有用例的插件必须通过当前摘要的验收；导出候选 ZIP 不代表正式发布或通过验收。文本差异有大小上限，二进制和过大文件应在外部编辑器审阅。
-- 调试时可在工坊或运行记录导出脱敏 JSON 诊断；文件只包含版本、状态、失败阶段等分类信息，不含业务输入、输出、源代码、完整日志或路径，也不会上传。
-- 点窗口关闭按钮可选择退出、最小化或取消，并可记住选择。到「运行环境 → 关闭窗口时」重设。最小化后应用仍在运行，调度继续；退出会先检查未完成任务。
-
-详见 docs/agent-guide.md（在应用内可下载）与 docs/acceptance.md。
+Original project code is licensed under [MIT](LICENSE). Bundled dependencies retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
